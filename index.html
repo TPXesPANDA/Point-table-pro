@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0c0f1a">
+<link rel="icon" href="icon-192.png">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ptm_theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<title>Point Table Pro · Tournament Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Pixelify+Sans:wght@500;700&family=Bebas+Neue&family=Oswald:wght@500;700&family=Teko:wght@500;700&family=Montserrat:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="root"></div>
+<script src="live-config.js"></script>
+<script src="live.js"></script>
+<script src="help.js"></script>
+<script type="module" src="/src/main.jsx"></script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}}</script>
+</body>
+</html>

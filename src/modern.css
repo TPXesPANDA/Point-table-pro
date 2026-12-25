@@ -1,0 +1,135 @@
+/* Point Table Pro: modern design layer. Loaded after styles.css; it only restyles the app chrome, never the posters. */
+:root{
+ --font-ui:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+ --r:18px;--r-sm:12px;--r-xs:9px;
+ --sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--sp6:32px;
+ --bg:#f3f4f8;--card:#ffffff;--field:#f1f2f7;--ink:#141826;--mut:#5d6378;--line:#dfe2eb;
+ --acc:#d6102a;--on-acc:#fff;--acc-soft:color-mix(in srgb,var(--acc) 12%,transparent);
+ --sh:0 1px 2px rgba(20,24,38,.06),0 8px 24px rgba(20,24,38,.06);
+ --sh-lg:0 2px 4px rgba(20,24,38,.08),0 18px 44px rgba(20,24,38,.14);
+ --ease:cubic-bezier(.2,.7,.2,1);
+}
+:root[data-theme=dark]{--bg:#0c0f1a;--card:#151a2b;--field:#0f1322;--ink:#eef0f7;--mut:#98a0b8;--line:#272d44;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);--sh-lg:0 2px 4px rgba(0,0,0,.5),0 22px 50px rgba(0,0,0,.5)}
+/* the whole interface takes the accent of the selected game */
+body[data-game=ff]{--acc:#ff7a00;--on-acc:#14110f}
+body[data-game=pubg]{--acc:#f0b51c;--on-acc:#14110f}
+body[data-game=codm]{--acc:#b6ff2e;--on-acc:#10150f}
+body[data-game=val]{--acc:#ff4655;--on-acc:#fff}
+:root[data-theme=light] body[data-game=codm]{--acc:#4f8f00;--on-acc:#fff}
+:root[data-theme=light] body[data-game=pubg]{--acc:#c78a00;--on-acc:#fff}
+:root[data-theme=light] body[data-game=ff]{--acc:#e56a00;--on-acc:#fff}
+
+body{font-family:var(--font-ui);font-size:15px;line-height:1.5;background:var(--bg);color:var(--ink);transition:background-color .2s}
+h2{font-size:15px;font-weight:700;letter-spacing:-.1px}
+label{font-size:12.5px;font-weight:600;color:var(--mut);margin:12px 0 5px}
+
+/* ---- fields and buttons ---- */
+input[type=text],input[type=number],input[type=search],select,textarea{min-height:44px;padding:10px 12px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--field);color:var(--ink);transition:border-color .15s,box-shadow .15s}
+textarea{width:100%;font:inherit;resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+input[type=color]{height:44px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:var(--field)}
+.btn{min-height:44px;padding:10px 16px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:var(--card);font-weight:600;transition:transform .12s var(--ease),border-color .15s,background-color .15s,box-shadow .15s}
+.btn:hover{border-color:var(--acc);filter:none}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--on-acc);box-shadow:0 6px 16px color-mix(in srgb,var(--acc) 35%,transparent)}
+.btn.p:hover{background:color-mix(in srgb,var(--acc) 88%,#fff)}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:var(--r-xs)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);outline-offset:0}
+.chk label{min-height:36px;padding:4px 10px 4px 6px;border-radius:var(--r-xs);cursor:pointer}
+.chk label:hover{background:var(--acc-soft)}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--acc)}
+
+/* ---- top bar ---- */
+.top{background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line);min-height:64px}
+.logo i{width:32px;height:32px;border-radius:10px;background:var(--acc);color:var(--on-acc);font-size:16px}
+.logo .lt{font-weight:800;letter-spacing:-.3px}
+.seg{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:4px;gap:2px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{min-height:40px;border-radius:10px;white-space:nowrap;transition:background-color .15s,color .15s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-selected=true]{background:var(--acc);color:var(--on-acc);box-shadow:0 4px 12px color-mix(in srgb,var(--acc) 35%,transparent)}
+.xbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.xsv{font-size:12px;color:var(--mut)}
+/* narrow screens: tabs wrap under the logo and scroll sideways instead of squashing */
+@media(max-width:700px){.top{flex-wrap:wrap;row-gap:6px;padding-bottom:8px}.seg{order:5;width:100%;margin:0}.seg button{flex:1 0 auto;justify-content:center}}
+
+/* ---- cards ---- */
+.panel,.tc,.kpi{border-radius:var(--r);border:1px solid var(--line);background:var(--card);box-shadow:var(--sh)}
+.panel{padding:var(--sp4);margin-bottom:var(--sp3)}
+.tc{transition:transform .18s var(--ease),border-color .18s,box-shadow .18s}
+.tc:hover{transform:translateY(-3px);border-color:var(--acc);box-shadow:var(--sh-lg)}
+.tav{background:var(--acc);color:var(--on-acc)}
+
+/* ---- editor layout ---- */
+.app{grid-template-columns:minmax(340px,440px) minmax(0,1fr);gap:var(--sp5);padding:var(--sp5) clamp(12px,2.5vw,28px);max-width:1440px}
+@media(min-width:901px){
+ .ctrl{max-height:calc(100dvh - 92px);overflow-y:auto;position:sticky;top:78px;padding-right:6px;margin-right:-6px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+}
+@media(max-width:900px){.app{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));gap:var(--sp3)}}
+.stage{border-radius:var(--r);}
+.view{border-radius:var(--r);border:1px solid var(--line);box-shadow:var(--sh-lg);background:repeating-conic-gradient(var(--field) 0 25%,var(--card) 0 50%) 0 0/20px 20px}
+.grid2{gap:var(--sp2)}.colors{gap:var(--sp3)}
+.hint{color:var(--mut);font-size:12.5px;line-height:1.45}
+
+/* collapsible sections (added by modern.js) */
+.panel.acc>h2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;min-height:32px;cursor:pointer;user-select:none;border-radius:var(--r-xs)}
+.panel.acc>h2::after{content:"";width:9px;height:9px;border-right:2.5px solid var(--mut);border-bottom:2.5px solid var(--mut);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s var(--ease)}
+.panel.acc.shut>h2::after{transform:rotate(-45deg)}
+.panel.acc>h2:hover{color:var(--acc)}
+.panel.acc.shut>*:not(h2){display:none}
+.panel.acc:not(.shut)>h2{margin-bottom:var(--sp2)}
+.panel.acc:not(.shut)>*:not(h2){animation:gxOpen .22s var(--ease)}
+@keyframes gxOpen{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* ---- team management ---- */
+#teams{max-height:460px;padding:2px 4px 2px 0;scrollbar-width:thin}
+.trow{padding:6px;border-radius:var(--r-sm);background:var(--field);border:1px solid transparent;transition:border-color .15s,background-color .15s}
+.trow:not(.thead):hover,.trow:not(.thead):focus-within{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.trow input{min-height:38px;padding:6px 4px;border-radius:var(--r-xs);background:var(--card)}
+.trow.thead{background:transparent;padding:0 6px;font-weight:700;letter-spacing:.3px}
+.trow .x{min-width:38px;min-height:38px;border-radius:var(--r-xs)}
+details{border:1px solid var(--line);border-radius:var(--r-sm);padding:2px 12px;margin-top:var(--sp3);background:var(--field)}
+details[open]{padding-bottom:12px}
+details>summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+
+/* ---- home ---- */
+.hero{border-radius:28px;box-shadow:var(--sh-lg)}
+.hero h1{letter-spacing:-1px}
+.hstats div{border-radius:var(--r)}
+.hhead input{min-height:44px;border-radius:var(--r-sm)}
+.tgrid{gap:var(--sp4)}
+
+/* ---- theme gallery: responsive grid + game filter ---- */
+.xgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:var(--sp4);overflow:visible;padding:6px 0 14px}
+.xg{flex:none;width:auto;border-radius:var(--r);box-shadow:var(--sh)}
+.xg .pv{width:100%;aspect-ratio:4/5;height:auto}
+.xg[hidden]{display:none}
+.gx-filter{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 var(--sp4)}
+.gx-filter button{min-height:40px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;transition:background-color .15s,border-color .15s,transform .12s var(--ease)}
+.gx-filter button:hover{border-color:var(--acc)}
+.gx-filter button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.gx-filter button:active{transform:scale(.96)}
+
+/* ---- dashboard ---- */
+.kpi b{letter-spacing:-.5px}
+.dt th,.dt td{padding:10px 8px}
+
+/* ---- mobile bottom navigation ---- */
+@media(max-width:900px){
+ .xnav{border-radius:22px 22px 0 0;border-top:1px solid var(--line);background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 -10px 30px rgba(0,0,0,.18)}
+ .xnav button{min-height:56px;min-width:56px;border-radius:14px;transition:color .15s,background-color .15s}
+ .xnav button:active{background:var(--acc-soft)}
+}
+@media (pointer:coarse){.btn,input[type=text],input[type=number],select,.seg button,.chip button{min-height:46px}.trow .x{min-width:44px;min-height:44px}}
+
+/* ---- smooth view changes ---- */
+body[data-view=home] #home,body[data-view=edit] .app,body[data-view=dash] #dash{animation:gxView .24s var(--ease)}
+@keyframes gxView{from{opacity:0}to{opacity:1}}
+.view #poster{animation:gxPoster .2s var(--ease)}
+@keyframes gxPoster{from{opacity:.6}to{opacity:1}}
+
+/* ---- reduced motion: no animation, no movement ---- */
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+ .tc:hover,.xg:hover,.btn:active{transform:none!important}
+}
